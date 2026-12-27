@@ -1,54 +1,54 @@
-## ১. নমুনা পণ্যের তালিকা (Demo Products — ৫টি)
+## 1. Demo Products (5)
 
-### পণ্য ১: Dewy Barrier Gel Cleanser
-- **ক্যাটাগরি:** ক্লিনজার (মুখ ধোয়ার জেল)
-- **দাম:** $24 (150 ml)
-- **কোন ত্বকের জন্য ভালো:** সংবেদনশীল (Sensitive), শুষ্ক ও সাধারণ ত্বক।
-- **মূল উপাদান:** Glycerin, Ceramides, Centella Asiatica, Panthenol। (সুগন্ধি বা অ্যালকোহল নেই — Fragrance-free)।
-- **ব্যবহারবিধি:** সকাল ও রাতে ভেজা মুখে ১–২ পাম্প নিয়ে ৩০–৬০ সেকেন্ড আলতো করে ম্যাসাজ করে কুসুম গরম পানি দিয়ে ধুয়ে ফেলুন।
-- **সতর্কতা:** চোখে গেলে পানি দিয়ে ধুয়ে নিন।
+### Product 1: Dewy Barrier Gel Cleanser
+- **Category:** Cleanser (face wash gel)
+- **Price:** $24 (150 ml)
+- **Best for:** Sensitive, dry and normal skin.
+- **Key ingredients:** Glycerin, Ceramides, Centella Asiatica, Panthenol. No fragrance or alcohol (fragrance-free).
+- **How to use:** Morning and night, massage 1–2 pumps onto a wet face for 30–60 seconds, then rinse with lukewarm water.
+- **Caution:** If it gets into your eyes, rinse with water.
 
-### পণ্য ২: Bright Glow Vitamin C Serum (10%)
-- **ক্যাটাগরি:** সিরাম
-- **দাম:** $38 (30 ml)
-- **কোন ত্বকের জন্য ভালো:** নিস্তেজ (Dull) ত্বক, হালকা দাগযুক্ত ত্বক।
-- **মূল উপাদান:** 10% Vitamin C (Sodium Ascorbyl Phosphate), Hyaluronic Acid, Vitamin E।
-- **ব্যবহারবিধি:** সকালে মুখ ধোয়ার পর ২–৩ ফোঁটা মুখে লাগান। এরপর অবশ্যই সানস্ক্রিন ব্যবহার করুন।
-- **সতর্কতা:** খুব সংবেদনশীল ত্বকে প্রথম সপ্তাহে একদিন পর পর ব্যবহার করুন।
+### Product 2: Bright Glow Vitamin C Serum (10%)
+- **Category:** Serum
+- **Price:** $38 (30 ml)
+- **Best for:** Dull skin and skin with light spots.
+- **Key ingredients:** 10% Vitamin C (Sodium Ascorbyl Phosphate), Hyaluronic Acid, Vitamin E.
+- **How to use:** In the morning after cleansing, apply 2–3 drops to the face. Always follow with sunscreen.
+- **Caution:** For very sensitive skin, use every other day during the first week.
 
-### পণ্য ৩: Featherlight Hydration Moisturizer
-- **ক্যাটাগরি:** ময়েশ্চারাইজার
-- **দাম:** $32 (50 ml)
-- **কোন ত্বকের জন্য ভালো:** তৈলাক্ত (Oily), মিশ্র (Combination) ও ব্রণ-প্রবণ (Acne-prone) ত্বক।
-- **মূল উপাদান:** Niacinamide (2%), Squalane, Green Tea Extract। (তেলমুক্ত / Oil-free, লোমকূপ বন্ধ করে না)।
-- **ব্যবহারবিধি:** সকাল ও রাতে সিরামের পর মটরশুঁটির দানার মতো নিয়ে পুরো মুখে লাগান।
+### Product 3: Featherlight Hydration Moisturizer
+- **Category:** Moisturizer
+- **Price:** $32 (50 ml)
+- **Best for:** Oily, combination and acne-prone skin.
+- **Key ingredients:** Niacinamide (2%), Squalane, Green Tea Extract. Oil-free and does not clog pores.
+- **How to use:** Morning and night after serum, apply a pea-sized amount to the whole face.
 
-### পণ্য ৪: Velvet Cloud Lip & Cheek Tint
-- **ক্যাটাগরি:** মেকআপ (লিপ ও চিক টিন্ট)
-- **দাম:** $22 (10 ml)
-- **শেড (রঙ):** Rose Dust (হালকা গোলাপি), Warm Peach (মিডিয়াম পীচ), Berry Flush (গাঢ় বেরি)।
-- **বৈশিষ্ট্য:** সহজে ত্বকে মিশে যায়, চিটচিটে নয়, হালকা থেকে মাঝারি রঙ দেয়।
-- **ব্যবহারবিধি:** গালে ১–২ ফোঁটা দিয়ে আঙুল বা স্পঞ্জ দিয়ে দ্রুত ব্লেন্ড করুন। ঠোঁটেও সরাসরি লাগানো যায়।
-- **রিমুভাল (তোলার নিয়ম):** সাধারণ ফেসওয়াশ বা মাইসেলার ওয়াটার দিয়েই সহজে উঠে যায়।
+### Product 4: Velvet Cloud Lip & Cheek Tint
+- **Category:** Makeup (lip and cheek tint)
+- **Price:** $22 (10 ml)
+- **Shades:** Rose Dust (light pink), Warm Peach (medium peach), Berry Flush (deep berry).
+- **Features:** Blends easily, not sticky, gives light to medium color.
+- **How to use:** Apply 1–2 drops to the cheeks and blend quickly with a finger or sponge. Can also be applied directly to the lips.
+- **Removal:** Comes off easily with a regular face wash or micellar water.
 
-### পণ্য ৫: Everyday Mineral Sunscreen SPF 40
-- **ক্যাটাগরি:** সানস্ক্রিন
-- **দাম:** $28 (50 ml)
-- **কোন ত্বকের জন্য ভালো:** সব ধরনের ত্বক, বিশেষ করে সংবেদনশীল ত্বক।
-- **মূল উপাদান:** Zinc Oxide (15%), Aloe Vera, Vitamin E। (সাদা ভাব বা White cast ফেলে না)।
-- **ব্যবহারবিধি:** রোদে যাওয়ার ১৫ মিনিট আগে ২ আঙুল পরিমাণ মুখে ও গলায় লাগান। প্রতি ২ ঘণ্টা পর পুনরায় লাগান।
+### Product 5: Everyday Mineral Sunscreen SPF 40
+- **Category:** Sunscreen
+- **Price:** $28 (50 ml)
+- **Best for:** All skin types, especially sensitive skin.
+- **Key ingredients:** Zinc Oxide (15%), Aloe Vera, Vitamin E. No white cast.
+- **How to use:** Apply two fingers' length to the face and neck 15 minutes before going into the sun. Reapply every 2 hours.
 
-## ২. দোকানের নীতিমালা (Store Policies)
-- **শিপিং (Shipping — USA):** স্ট্যান্ডার্ড শিপিং ৩–৫ কর্মদিবস ($50 বা তার বেশি অর্ডারে ফ্রি, কম হলে $6); এক্সপ্রেস শিপিং ১–২ কর্মদিবস ($15); অর্ডার প্রসেসিং ১ কর্মদিবস।
-- **রিটার্ন ও রিফান্ড (Return & Refund):** ডেলিভারির ৩০ দিনের মধ্যে অব্যবহৃত বা হালকা ব্যবহৃত পণ্য রিটার্ন করা যাবে; রিফান্ড ৫–৭ কর্মদিবসে মূল পেমেন্ট মেথডে ফেরত যায়; ভাঙা বা ভুল পণ্য পেলে ৭ দিনের মধ্যে ছবিসহ সাপোর্টে জানালে রিপ্লেসমেন্ট বা ফুল রিফান্ড।
+## 2. Store Policies
+- **Shipping (USA):** Standard shipping takes 3–5 business days (free on orders of $50 or more, otherwise $6). Express shipping takes 1–2 business days ($15). Order processing takes 1 business day.
+- **Returns and refunds:** Unused or lightly used products can be returned within 30 days of delivery. Refunds go back to the original payment method in 5–7 business days. For a broken or wrong item, contact support with a photo within 7 days for a replacement or full refund.
 
-## ৩. সাধারণ প্রশ্নোত্তর (FAQ)
-- **Cruelty-Free ও Vegan:** সব পণ্যই ১০০% Cruelty-Free ও Vegan।
-- **গর্ভাবস্থায় ব্যবহার:** সাধারণ ক্লিনজার, ময়েশ্চারাইজার ও মিনারেল সানস্ক্রিনে কঠোর রাসায়নিক নেই, তবে নতুন পণ্য ব্যবহারের আগে ডাক্তারের পরামর্শ নেওয়া নিরাপদ।
-- **অ্যালার্জি বা জ্বালাপোড়া:** ব্যবহার বন্ধ করে ঠান্ডা পানি দিয়ে ধুয়ে ফেলুন, প্রয়োজনে চর্মরোগ বিশেষজ্ঞের পরামর্শ নিন এবং সাপোর্ট টিমের সাথে যোগাযোগ করুন।
+## 3. FAQ
+- **Cruelty-free and vegan:** All products are 100% cruelty-free and vegan.
+- **Use during pregnancy:** The cleanser, moisturizer and mineral sunscreen contain no harsh chemicals, but it is safest to ask a doctor before using any new product.
+- **Allergy or irritation:** Stop using the product, rinse with cool water, see a dermatologist if needed, and contact the support team.
 
-## ৪. বটের জন্য মানুষের কাছে পাঠানোর নিয়ম (Human Handoff Rules)
-1. অর্ডার ট্র্যাকিং, ডেলিভারি দেরি বা ভাঙা পণ্য নিয়ে অভিযোগ করলে।
-2. রিফান্ড বা অর্ডার বাতিল করতে চাইলে।
-3. ত্বকে অ্যালার্জি, র‍্যাশ বা গুরুতর মেডিকেল প্রশ্ন করলে।
-4. কোনো প্রশ্নের উত্তর এই Knowledge Base-এ না থাকলে।
+## 4. When the Bot Should Hand Off to a Person
+1. Order tracking, late delivery or complaints about broken items.
+2. Refund or order cancellation requests.
+3. Skin allergy, rash or serious medical questions.
+4. Any question that this Knowledge Base does not answer.
