@@ -70,7 +70,7 @@ class GlowDewRAG:
         kb_path: str = "data/knowledge_base.md",
         index_dir: str = ".rag_index",
         api_key: str | None = None,
-        chat_model: str = "gemini-2.5-flash",
+        chat_model: str = "gemini-3.5-flash-lite",
         embedding_model: str = "gemini-embedding-001",
     ) -> None:
         self.kb_path = Path(kb_path)
@@ -242,7 +242,7 @@ class GlowDewRAG:
         cleaned = (message or "").strip()
         if not cleaned or len(re.findall(r"[\w\u0980-\u09FF]+", cleaned)) == 0:
             return {
-                "reply": "আপনার প্রশ্নটি পরিষ্কার বোঝা যায়নি। অনুগ্রহ করে আমাদের পণ্য, দাম, উপাদান, শিপিং বা রিটার্ন নীতিমালা সম্পর্কে প্রশ্ন করুন।",
+                "reply": "আপনার প্রশ্নটি পরিষ্কার বোঝা যায়নি। অনুগ্রহ করে আমাদের পণ্য, দাম, উপাদান, শিপিং বা রিটার্ন নীতিমালা সম্পর্কে প্রশ্ন করুন।",
                 "handoff_recommended": False,
                 "sources": [],
             }
@@ -257,23 +257,25 @@ class GlowDewRAG:
         lower_cleaned = cleaned.lower()
         if any(keyword in lower_cleaned for keyword in UNKNOWN_TOPIC_KEYWORDS):
             return {
-                "reply": "দুঃখিত, এই বিষয়ে আমাদের তথ্যের খাতায় কোনো তথ্য নেই। সঠিক তথ্যের জন্য আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করুন।",
+                "reply": "দুঃখিত, এই বিষয়ে আমাদের তথ্যের খাতায় কোনো তথ্য নেই। সঠিক তথ্যের জন্য আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করুন।",
                 "handoff_recommended": True,
                 "sources": [],
             }
 
         handoff = self._needs_handoff(cleaned)
-        retrieved = self.retrieve(cleaned, top_k=4)
+        # ছোট Knowledge Base, তাই পুরোটাই পাঠানো হয়
+        self.sync_index()
+        retrieved = self.chunks
         if not retrieved and not handoff:
             return {
-                "reply": "দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর আমাদের তথ্যের খাতায় পাওয়া যায়নি। অনুমান করে ভুল তথ্য দিতে চাই না। আরও সহায়তার জন্য সাপোর্ট টিমের সাথে যোগাযোগ করুন।",
+                "reply": "দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর আমাদের তথ্যের খাতায় পাওয়া যায়নি। অনুমান করে ভুল তথ্য দিতে চাই না। আরও সহায়তার জন্য সাপোর্ট টিমের সাথে যোগাযোগ করুন।",
                 "handoff_recommended": True,
                 "sources": [],
             }
 
         context_block = "\n\n---\n\n".join(
             f"[{c.heading}]\n{c.content}" for c in retrieved
-        ) or "এই প্রশ্নের জন্য Knowledge Base-এ নির্দিষ্ট তথ্য পাওয়া যায়নি।"
+        ) or "এই প্রশ্নের জন্য Knowledge Base-এ নির্দিষ্ট তথ্য পাওয়া যায়নি।"
 
         transcript = []
         for item in (history or [])[-6:]:
@@ -312,7 +314,7 @@ class GlowDewRAG:
         if handoff and "সাপোর্ট" not in reply_text and "support" not in reply_text.lower():
             reply_text = (
                 f"{reply_text}\n\n"
-                "এই বিষয়ে আরও সহায়তার জন্য নিচে আপনার ইমেইল দিয়ে আমাদের সাপোর্ট টিমের সাথে যুক্ত হতে পারেন।"
+                "এই বিষয়ে আরও সহায়তার জন্য নিচে আপনার ইমেইল দিয়ে আমাদের সাপোর্ট টিমের সাথে যুক্ত হতে পারেন।"
             ).strip()
 
         return {
