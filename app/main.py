@@ -134,7 +134,7 @@ def chat(req: ChatRequest, request: Request) -> dict[str, Any]:
     except Exception as exc:
         # Log the real error on the server; keep it out of the public response.
         logging.getLogger("uvicorn.error").exception("Chat failed")
-        raise HTTPException(status_code=503, detail="চ্যাট সেবা সাময়িকভাবে পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।") from exc
+        raise HTTPException(status_code=503, detail="The chat service is temporarily unavailable. Please try again shortly.") from exc
 
 
 @app.post("/handoff")
@@ -150,7 +150,7 @@ def create_handoff(req: HandoffRequest, request: Request) -> dict[str, Any]:
     }
     with HANDOFF_LOG_PATH.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
-    return {"status": "submitted", "message": "আপনার অনুরোধ সাপোর্ট টিমে পাঠানো হয়েছে।"}
+    return {"status": "submitted", "message": "Your request has been sent to our support team."}
 
 
 @app.get("/handoffs")
