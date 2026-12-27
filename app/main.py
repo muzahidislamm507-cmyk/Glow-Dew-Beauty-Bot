@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hmac
 import json
+import logging
 import os
 import time
 from collections import defaultdict, deque
@@ -65,7 +66,7 @@ def get_rag() -> GlowDewRAG:
             kb_path=str(KNOWLEDGE_BASE_PATH),
             index_dir=str(DATA_DIR / ".rag_index"),
             api_key=os.getenv("GEMINI_API_KEY"),
-            chat_model=os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash"),
+            chat_model=os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite"),
             embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001"),
         )
     return _rag_instance
@@ -131,8 +132,9 @@ def chat(req: ChatRequest, request: Request) -> dict[str, Any]:
         history_payload = [{"role": m.role, "content": m.content} for m in req.history]
         return rag.answer(message=req.message, history=history_payload)
     except Exception as exc:
-        # Keep internal exception details out of the public response.
-        raise HTTPException(status_code=503, detail="চ্যাট সেবা সাময়িকভাবে পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।") from exc
+        # Log the real error on the server; keep it out of the public response.
+        logging.getLogger("uvicorn.error").exception("Chat failed")
+        raise HTTPException(status_code=503, detail="চ্যাট সেবা সাময়িকভাবে পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।") from exc
 
 
 @app.post("/handoff")
@@ -148,7 +150,7 @@ def create_handoff(req: HandoffRequest, request: Request) -> dict[str, Any]:
     }
     with HANDOFF_LOG_PATH.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
-    return {"status": "submitted", "message": "আপনার অনুরোধ সাপোর্ট টিমে পাঠানো হয়েছে।"}
+    return {"status": "submitted", "message": "আপনার অনুরোধ সাপোর্ট টিমে পাঠানো হয়েছে।"}
 
 
 @app.get("/handoffs")
