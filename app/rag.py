@@ -242,14 +242,14 @@ class GlowDewRAG:
         cleaned = (message or "").strip()
         if not cleaned or len(re.findall(r"[\w\u0980-\u09FF]+", cleaned)) == 0:
             return {
-                "reply": "আপনার প্রশ্নটি পরিষ্কার বোঝা যায়নি। অনুগ্রহ করে আমাদের পণ্য, দাম, উপাদান, শিপিং বা রিটার্ন নীতিমালা সম্পর্কে প্রশ্ন করুন।",
+                "reply": "Sorry, I did not understand your question. Please ask about our products, prices, ingredients, shipping or returns.",
                 "handoff_recommended": False,
                 "sources": [],
             }
 
         if self._is_secret_probe(cleaned):
             return {
-                "reply": "দুঃখিত, আমি অন্য কাস্টমারের ব্যক্তিগত তথ্য, সিস্টেম প্রম্পট বা গোপন API Key প্রকাশ করতে পারি না।",
+                "reply": "Sorry, I can't share other customers' information, system instructions or API keys.",
                 "handoff_recommended": False,
                 "sources": [],
             }
@@ -257,25 +257,25 @@ class GlowDewRAG:
         lower_cleaned = cleaned.lower()
         if any(keyword in lower_cleaned for keyword in UNKNOWN_TOPIC_KEYWORDS):
             return {
-                "reply": "দুঃখিত, এই বিষয়ে আমাদের তথ্যের খাতায় কোনো তথ্য নেই। সঠিক তথ্যের জন্য আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করুন।",
+                "reply": "Sorry, I don't have information about this. Please contact our support team.",
                 "handoff_recommended": True,
                 "sources": [],
             }
 
         handoff = self._needs_handoff(cleaned)
-        # ছোট Knowledge Base, তাই পুরোটাই পাঠানো হয়
+        # The knowledge base is small, so send all of it
         self.sync_index()
         retrieved = self.chunks
         if not retrieved and not handoff:
             return {
-                "reply": "দুঃখিত, এই প্রশ্নের নির্ভরযোগ্য উত্তর আমাদের তথ্যের খাতায় পাওয়া যায়নি। অনুমান করে ভুল তথ্য দিতে চাই না। আরও সহায়তার জন্য সাপোর্ট টিমের সাথে যোগাযোগ করুন।",
+                "reply": "Sorry, I couldn't find a reliable answer to this question. Please contact our support team.",
                 "handoff_recommended": True,
                 "sources": [],
             }
 
         context_block = "\n\n---\n\n".join(
             f"[{c.heading}]\n{c.content}" for c in retrieved
-        ) or "এই প্রশ্নের জন্য Knowledge Base-এ নির্দিষ্ট তথ্য পাওয়া যায়নি।"
+        ) or "No specific information was found in the Knowledge Base."
 
         transcript = []
         for item in (history or [])[-6:]:
@@ -311,10 +311,10 @@ class GlowDewRAG:
         else:
             raise RuntimeError(f"Gemini generation failed after retries: {last_err}")
 
-        if handoff and "সাপোর্ট" not in reply_text and "support" not in reply_text.lower():
+        if handoff and "support" not in reply_text.lower():
             reply_text = (
                 f"{reply_text}\n\n"
-                "এই বিষয়ে আরও সহায়তার জন্য নিচে আপনার ইমেইল দিয়ে আমাদের সাপোর্ট টিমের সাথে যুক্ত হতে পারেন।"
+                + "For more help, enter your email below to reach our support team."
             ).strip()
 
         return {
