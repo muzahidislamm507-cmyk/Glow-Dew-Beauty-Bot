@@ -1,78 +1,44 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Glow &amp; Dew Beauty — AI Assistant</title>
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #faf6f7;
-      color: #222;
-      margin: 0;
-      padding: 24px;
-    }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #fff;
-      border: 1px solid #eadfe3;
-      border-radius: 12px;
-      padding: 20px;
-    }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #faf6f7; color: #222; margin: 0; padding: 24px; }
+    .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #eadfe3; border-radius: 12px; padding: 20px; }
     h1 { margin: 0 0 6px; font-size: 20px; }
     p.sub { margin: 0 0 16px; color: #666; font-size: 14px; }
-    .chat-box {
-      height: 360px;
-      overflow-y: auto;
-      border: 1px solid #eee;
-      border-radius: 8px;
-      padding: 12px;
-      background: #fcfafb;
-      margin-bottom: 12px;
-    }
+    .chat-box { height: 360px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px; padding: 12px; background: #fcfafb; margin-bottom: 12px; }
     .msg { margin: 8px 0; padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; }
     .user { background: #e8f0fe; text-align: right; }
     .bot { background: #f3ecee; }
     .row { display: flex; gap: 8px; }
-    input, textarea, button {
-      font-family: inherit;
-      font-size: 14px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      padding: 10px;
-    }
-    input[type="text"], input[type="email"] { flex: 1; }
+    input, textarea, button { font-family: inherit; font-size: 14px; border-radius: 8px; border: 1px solid #ccc; padding: 10px; }
+    input[type="text"], input[type="email"] { flex: 1; min-width: 0; }
     button { background: #8b3a52; color: #fff; border: none; cursor: pointer; padding: 10px 16px; }
-    .handoff {
-      margin-top: 16px;
-      padding: 14px;
-      border: 1px solid #e2c7cf;
-      border-radius: 8px;
-      background: #fff7f9;
-      display: none;
-    }
+    .handoff { margin-top: 16px; padding: 14px; border: 1px solid #e2c7cf; border-radius: 8px; background: #fff7f9; display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>Glow &amp; Dew Beauty AI Assistant</h1>
-    <p class="sub">পণ্য, উপাদান, দাম, শিপিং ও রিটার্ন নীতিমালা সম্পর্কে প্রশ্ন করুন।</p>
+    <p class="sub">Ask about our products, ingredients, prices, shipping and returns.</p>
     <div id="chatBox" class="chat-box"></div>
     <form id="chatForm" class="row">
-      <input id="msgInput" type="text" placeholder="আপনার প্রশ্ন লিখুন..." required />
-      <button type="submit">পাঠান</button>
+      <input id="msgInput" type="text" placeholder="Type your question..." required />
+      <button type="submit">Send</button>
     </form>
 
     <div id="handoffBox" class="handoff">
-      <h3>Human Handoff (সাপোর্ট টিমের সাথে যোগাযোগ)</h3>
+      <h3>Contact Our Support Team</h3>
       <form id="handoffForm">
         <div class="row" style="margin-bottom:8px;">
-          <input id="handoffEmail" type="email" placeholder="আপনার ইমেইল" required />
-          <input id="handoffOrder" type="text" placeholder="Order ID (ঐচ্ছিক)" />
+          <input id="handoffEmail" type="email" placeholder="Your email" required />
+          <input id="handoffOrder" type="text" placeholder="Order ID (optional)" />
         </div>
-        <textarea id="handoffReason" rows="2" style="width:100%;box-sizing:border-box;margin-bottom:8px;" placeholder="সমস্যার সংক্ষিপ্ত বিবরণ" required></textarea>
-        <button type="submit">সাপোর্টে পাঠান</button>
+        <textarea id="handoffReason" rows="2" style="width:100%;box-sizing:border-box;margin-bottom:8px;" placeholder="Briefly describe the problem" required></textarea>
+        <button type="submit">Send to Support</button>
       </form>
       <div id="handoffStatus" style="margin-top:8px;font-size:13px;"></div>
     </div>
@@ -101,24 +67,25 @@
 
       const sendButton = document.querySelector('#chatForm button');
       sendButton.disabled = true;
-      sendButton.textContent = "অপেক্ষা করুন...";
+      sendButton.textContent = "Please wait...";
       try {
         const res = await fetch("/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text, history })
+          // server accepts at most 12 history messages of 2000 characters each
+          body: JSON.stringify({ message: text, history: history.slice(-12) })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "চ্যাট সেবা সাময়িকভাবে পাওয়া যাচ্ছে না।");
-        const reply = data.reply || "দুঃখিত, উত্তর পাওয়া যায়নি।";
+        if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "The chat service is temporarily unavailable.");
+        const reply = data.reply || "Sorry, no answer was found.";
         appendMsg("bot", reply);
-        history.push({ role: "user", content: text }, { role: "assistant", content: reply });
+        history.push({ role: "user", content: text }, { role: "assistant", content: reply.slice(0, 2000) });
         if (data.handoff_recommended) handoffBox.style.display = "block";
       } catch (error) {
-        appendMsg("bot", error.message || "সংযোগে সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।");
+        appendMsg("bot", error.message || "Connection problem. Please try again shortly.");
       } finally {
         sendButton.disabled = false;
-        sendButton.textContent = "পাঠান";
+        sendButton.textContent = "Send";
       }
     });
 
@@ -128,7 +95,7 @@
       const order_id = document.getElementById("handoffOrder").value.trim() || null;
       const reason = document.getElementById("handoffReason").value.trim();
       const status = document.getElementById("handoffStatus");
-      status.textContent = "পাঠানো হচ্ছে...";
+      status.textContent = "Sending...";
       try {
         const res = await fetch("/handoff", {
           method: "POST",
@@ -136,10 +103,10 @@
           body: JSON.stringify({ email, order_id, reason })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "অনুরোধ পাঠানো যায়নি।");
-        status.textContent = data.message || "আপনার অনুরোধ জমা হয়েছে।";
+        if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Your request could not be sent.");
+        status.textContent = data.message || "Your request has been submitted.";
       } catch (error) {
-        status.textContent = error.message || "সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+        status.textContent = error.message || "Connection problem. Please try again.";
       }
     });
   </script>
