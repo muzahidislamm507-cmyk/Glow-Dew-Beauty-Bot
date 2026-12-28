@@ -11,11 +11,14 @@ from pathlib import Path
 from typing import Any, Literal
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, EmailStr, Field
 
+from app.email_service import send_handoff_email
+from app.orders import build_router
+from app.admin import build_admin_router
 from app.rag import GlowDewRAG
 
 load_dotenv()
@@ -82,6 +85,10 @@ def _check_rate_limit(client_ip: str) -> None:
     bucket.append(now)
 
 
+app.include_router(build_router(DATA_DIR / "orders.json", _check_rate_limit, _require_admin))
+app.include_router(build_admin_router(DATA_DIR, _check_rate_limit))
+
+
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str = Field(..., max_length=2000)
@@ -138,7 +145,7 @@ def chat(req: ChatRequest, request: Request) -> dict[str, Any]:
 
 
 @app.post("/handoff")
-def create_handoff(req: HandoffRequest, request: Request) -> dict[str, Any]:
+def create_handoff(req: HandoffRequest, request: Request, background_tasks: BackgroundTasks) -> dict[str, Any]:
     client_ip = request.client.host if request.client else "unknown"
     _check_rate_limit(f"handoff:{client_ip}")
     HANDOFF_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -150,7 +157,8 @@ def create_handoff(req: HandoffRequest, request: Request) -> dict[str, Any]:
     }
     with HANDOFF_LOG_PATH.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
-    return {"status": "submitted", "message": "Your request has been sent to our support team."}
+    background_tasks.add_task(send_handoff_email, record)
+    return {"status": "submitted", "message": "Your request has been received by our support team."}
 
 
 @app.get("/handoffs")

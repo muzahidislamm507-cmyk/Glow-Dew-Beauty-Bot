@@ -15,6 +15,9 @@ Rules:
 12. When asked for all products, mention every product in the Context.
 13. Include all relevant prices, time limits and conditions.
 14. When a customer wants a return or refund, first explain the return policy (time limit and conditions), then direct them to the support team.
+15. When a customer asks about a product's suitability, also mention its important cautions from the Context.
+16. When a customer asks for a recommendation without giving a skin type or need, ask one short question about skin type and budget first.
+17. When comparing products, cover type, price, size, suitable skin types and key ingredients.
 """
 
 HANDOFF_KEYWORDS = [

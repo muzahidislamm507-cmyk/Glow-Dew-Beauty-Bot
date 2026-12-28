@@ -12,6 +12,7 @@ from typing import Any
 from google import genai
 from google.genai import types
 
+from app.catalog import catalog_text
 from app.prompts import HANDOFF_KEYWORDS, SECRET_KEYWORDS, SYSTEM_PROMPT, UNKNOWN_TOPIC_KEYWORDS
 
 
@@ -276,6 +277,9 @@ class GlowDewRAG:
         context_block = "\n\n---\n\n".join(
             f"[{c.heading}]\n{c.content}" for c in retrieved
         ) or "No specific information was found in the Knowledge Base."
+
+        # Products are read from products.csv on every question, so price changes apply at once.
+        context_block = f"{catalog_text()}\n\n---\n\n{context_block}"
 
         transcript = []
         for item in (history or [])[-6:]:
