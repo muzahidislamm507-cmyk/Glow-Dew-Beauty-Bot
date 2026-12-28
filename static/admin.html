@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Admin</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#10162a;color:#f4f7fb;margin:0;padding:20px}
+  main{max-width:780px;margin:auto}
+  section{background:#1a2236;border:1px solid #2f3b56;border-radius:14px;padding:16px;margin-bottom:16px;overflow-x:auto}
+  input,select,button{font:inherit;padding:8px;border-radius:8px;border:1px solid #3a4866;background:#222c44;color:#fff}
+  input[type=number]{width:90px}
+  button{background:#1299b4;cursor:pointer}
+  table{border-collapse:collapse;width:100%} td,th{padding:6px;text-align:left}
+  #panel{display:none}
+  #status{min-height:1.4em;color:#5fd8ea;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+  <h1>Store Admin</h1>
+  <form id="login"><input id="password" type="password" placeholder="Password" required> <button>Sign in</button></form>
+  <p id="status" role="status"></p>
+  <div id="panel">
+    <section>
+      <h2>Prices and offers</h2>
+      <table><thead><tr><th>Product</th><th>Price $</th><th>Offer $</th><th>Offer ends</th><th>Available</th></tr></thead><tbody id="rows"></tbody></table>
+      <button id="save">Save prices</button>
+    </section>
+    <section>
+      <h2>Excel file</h2>
+      <p>To add products, change shipping or write a notice: download the file, edit it, upload it.</p>
+      <button id="download">Download Excel</button>
+      <p><input id="file" type="file" accept=".xlsx"> <button id="upload">Upload Excel</button></p>
+    </section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let password = "";
+  const status = (text) => { $("status").textContent = text; };
+
+  async function call(url, options = {}) {
+    const res = await fetch(url, { ...options, headers: { "X-Password": password, ...options.headers } });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(typeof data.detail === "string" ? data.detail : "Something went wrong.");
+    }
+    return res;
+  }
+
+  function field(type, value, name) {
+    const input = document.createElement("input");
+    input.type = type; input.value = value ?? ""; input.dataset.key = name;
+    if (type === "number") { input.step = "0.01"; input.min = "0"; }
+    return input;
+  }
+
+  async function load() {
+    const products = await (await call("/admin/products")).json();
+    $("rows").replaceChildren(...products.map((p) => {
+      const tr = document.createElement("tr");
+      tr.dataset.id = p.id;
+      const available = document.createElement("select");
+      available.dataset.key = "available";
+      available.add(new Option("yes")); available.add(new Option("no"));
+      available.value = p.available ? "yes" : "no";
+      [p.name, field("number", p.regular_price, "price"), field("number", p.offer_price, "offer_price"),
+       field("date", p.offer_until, "offer_until"), available].forEach((content) => tr.insertCell().append(content));
+      return tr;
+    }));
+    $("panel").style.display = "block";
+  }
+
+  const run = async (action) => { try { status("Working..."); await action(); } catch (error) { status(error.message); } };
+
+  $("login").addEventListener("submit", (e) => {
+    e.preventDefault();
+    password = $("password").value;
+    run(async () => { await load(); status("Signed in."); $("login").style.display = "none"; });
+  });
+
+  $("save").addEventListener("click", () => run(async () => {
+    const changes = [...$("rows").rows].map((tr) => {
+      const item = { id: Number(tr.dataset.id) };
+      tr.querySelectorAll("[data-key]").forEach((el) => { item[el.dataset.key] = el.value; });
+      return item;
+    });
+    const res = await call("/admin/prices", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(changes) });
+    status((await res.json()).message);
+    await load();
+  }));
+
+  $("download").addEventListener("click", () => run(async () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(await (await call("/admin/excel")).blob());
+    link.download = "store.xlsx";
+    link.click();
+    status("Downloaded.");
+  }));
+
+  $("upload").addEventListener("click", () => run(async () => {
+    const file = $("file").files[0];
+    if (!file) throw new Error("Choose a file first.");
+    const res = await call("/admin/excel", { method: "POST", body: file });
+    status((await res.json()).message);
+    await load();
+  }));
+</script>
+</body>
+</html>
